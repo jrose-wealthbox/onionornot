@@ -69,6 +69,7 @@
       method: 'PATCH',
       headers: {
         'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content,
+        'Accept': 'application/json',
         'Content-Type': 'application/json'
       }
     })

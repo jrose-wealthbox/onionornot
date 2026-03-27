@@ -1,0 +1,7 @@
+completed_guess_one:
+  game: completed_game
+  headline: onion_headline
+  position: 1
+  is_onion: true
+  correct: true
+  answered: true

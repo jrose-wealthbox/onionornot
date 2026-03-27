@@ -1,0 +1,47 @@
+<div class="max-w-2xl mx-auto px-4 py-8">
+  <div class="text-center mb-8">
+    <h1 class="text-3xl font-bold mb-2">Game Over!</h1>
+    <div class="score text-5xl font-bold mb-2">
+      <%= @game.score %> / <%= Game::ROUNDS %>
+    </div>
+    <p class="text-gray-500">
+      <%= case @game.score
+          when 7 then "Perfect! Are you a journalist?"
+          when 5..6 then "Impressive! You've got a nose for news."
+          when 3..4 then "Not bad! The line between satire and reality is thin."
+          when 1..2 then "Tough luck! These headlines are tricky."
+          else "Ouch! Better luck next time."
+          end %>
+    </p>
+  </div>
+
+  <div class="space-y-4">
+    <% @guesses.each do |guess| %>
+      <div class="border rounded-lg p-4 <%= guess.correct? ? 'border-green-300 bg-green-50' : 'border-red-300 bg-red-50' %>">
+        <div class="flex items-start justify-between mb-2">
+          <span class="text-sm font-medium <%= guess.correct? ? 'text-green-700' : 'text-red-700' %>">
+            #<%= guess.position %> — <%= guess.correct? ? "Correct" : "Wrong" %>
+          </span>
+          <span class="text-xs text-gray-500"><%= guess.headline.source %></span>
+        </div>
+
+        <h3 class="font-bold mb-1"><%= guess.headline.display_title %></h3>
+
+        <p class="text-sm text-gray-600 mb-2">
+          You said: <strong><%= guess.is_onion? ? "The Onion" : "Real News" %></strong>
+          · Actually: <strong><%= guess.headline.onion? ? "The Onion" : "Real News" %></strong>
+        </p>
+
+        <%= link_to "Read article →", guess.headline.source_url,
+          target: "_blank", rel: "noopener",
+          class: "text-sm text-blue-500 hover:text-blue-700 underline" %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="text-center mt-8">
+    <%= link_to "Play Again",
+      root_path,
+      class: "px-8 py-4 bg-indigo-500 hover:bg-indigo-600 text-white font-bold rounded-lg text-lg inline-block transition" %>
+  </div>
+</div>

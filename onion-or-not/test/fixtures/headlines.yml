@@ -1,0 +1,41 @@
+onion_headline:
+  title: "Nation's Dog Owners Confirm TSA-Approved Carrying Cases Approach Cat-Carrier Levels Of Indignity"
+  source: "theonion"
+  source_url: "https://theonion.com/example-onion-article"
+  summary: "A satirical take on pet travel."
+  published_at: <%= 2.days.ago.to_fs(:db) %>
+  times_shown: 10
+  times_fooled: 7
+  rss_guid: "onion-guid-001"
+
+real_headline:
+  title: "Florida Man Arrested For Throwing Alligator Through Drive-Thru Window"
+  source: "upi"
+  source_url: "https://www.upi.com/example-upi-article"
+  summary: "A real news story about an unusual incident."
+  published_at: <%= 1.day.ago.to_fs(:db) %>
+  times_shown: 10
+  times_fooled: 3
+  rss_guid: "upi-guid-001"
+
+fresh_headline:
+  title: "Cat Elected Mayor Of Small Town For Third Consecutive Term"
+  source: "skynews"
+  source_url: "https://news.sky.com/example-sky-article"
+  summary: "A small town continues its tradition."
+  published_at: <%= 3.hours.ago.to_fs(:db) %>
+  times_shown: 0
+  times_fooled: 0
+  rss_guid: "sky-guid-001"
+
+<% (1..7).each do |i| %>
+extra_headline_<%= i %>:
+  title: "Extra Headline Number <%= i %>"
+  source: <%= i.odd? ? '"theonion"' : '"upi"' %>
+  source_url: "https://example.com/article-<%= i %>"
+  summary: "Summary for extra headline <%= i %>."
+  published_at: <%= i.days.ago.to_fs(:db) %>
+  times_shown: 5
+  times_fooled: 2
+  rss_guid: "extra-guid-<%= i %>"
+<% end %>

@@ -1,0 +1,17 @@
+<div class="text-center">
+  <h2 class="text-2xl font-bold mb-8 leading-tight">
+    "<%= headline.display_title %>"
+  </h2>
+
+  <div class="flex justify-center gap-4">
+    <%= button_to "The Onion",
+      game_guesses_path(game),
+      params: { guess: { is_onion: true } },
+      class: "px-8 py-4 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-lg transition" %>
+
+    <%= button_to "Real News",
+      game_guesses_path(game),
+      params: { guess: { is_onion: false } },
+      class: "px-8 py-4 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-lg text-lg transition" %>
+  </div>
+</div>

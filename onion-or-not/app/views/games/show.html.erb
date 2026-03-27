@@ -1,0 +1,9 @@
+<div class="max-w-2xl mx-auto px-4 py-8">
+  <div class="text-center mb-4 text-sm text-gray-500">
+    Question <%= @game.current_position %> of <%= Game::ROUNDS %>
+  </div>
+
+  <%= turbo_frame_tag "game_round" do %>
+    <%= render "headline", game: @game, headline: @current_headline %>
+  <% end %>
+</div>

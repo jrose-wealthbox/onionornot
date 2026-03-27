@@ -1,0 +1,52 @@
+<turbo-frame id="game_round">
+  <div class="text-center">
+    <div class="mb-4">
+      <% if correct %>
+        <span class="text-2xl font-bold text-green-600">Correct!</span>
+      <% else %>
+        <span class="text-2xl font-bold text-red-600">Wrong!</span>
+      <% end %>
+    </div>
+
+    <h2 class="text-xl font-bold mb-2 leading-tight">
+      "<%= headline.display_title %>"
+    </h2>
+
+    <p class="text-lg mb-4">
+      This was
+      <strong><%= headline.onion? ? "The Onion" : "real news" %></strong>
+      <span class="text-gray-500">(<%= headline.source %>)</span>
+    </p>
+
+    <% if headline.thumbnail.attached? %>
+      <div class="mb-4">
+        <%= image_tag headline.thumbnail.variant(resize_to_fill: [400, 300]),
+          class: "rounded-lg mx-auto", alt: headline.display_title %>
+      </div>
+    <% end %>
+
+    <% if headline.summary.present? %>
+      <p class="text-gray-700 mb-4 text-left max-w-lg mx-auto">
+        <%= headline.summary %>
+      </p>
+    <% end %>
+
+    <p class="mb-6">
+      <%= link_to "Read the original article", headline.source_url,
+        target: "_blank", rel: "noopener",
+        class: "text-blue-500 hover:text-blue-700 underline" %>
+    </p>
+
+    <% if last_round %>
+      <%= link_to "See Your Results",
+        game_summary_path(game),
+        data: { turbo_frame: "_top" },
+        class: "px-8 py-4 bg-green-500 hover:bg-green-600 text-white font-bold rounded-lg text-lg inline-block transition" %>
+    <% else %>
+      <%= link_to "Next Question",
+        game_path(game),
+        data: { turbo_frame: "game_round" },
+        class: "px-8 py-4 bg-indigo-500 hover:bg-indigo-600 text-white font-bold rounded-lg text-lg inline-block transition" %>
+    <% end %>
+  </div>
+</turbo-frame>

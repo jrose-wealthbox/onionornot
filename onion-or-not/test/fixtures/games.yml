@@ -1,0 +1,11 @@
+active_game:
+  cookie_token: "test-token-abc"
+  started_at: <%= 5.minutes.ago.to_fs(:db) %>
+  completed_at:
+  score: 0
+
+completed_game:
+  cookie_token: "test-token-abc"
+  started_at: <%= 1.hour.ago.to_fs(:db) %>
+  completed_at: <%= 50.minutes.ago.to_fs(:db) %>
+  score: 5

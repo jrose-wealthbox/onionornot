@@ -11,7 +11,8 @@ module HeadlineFetcher
       OnionSource.new,
       UpiSource.new,
       SkyNewsSource.new,
-      UniladSource.new
+      UniladSource.new,
+      MirrorSource.new
     ]
   end
 end

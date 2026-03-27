@@ -5,7 +5,7 @@ class Headline < ApplicationRecord
 
   validates :title, :source, :source_url, :rss_guid, presence: true
   validates :rss_guid, uniqueness: true
-  validates :source, inclusion: { in: %w[theonion upi skynews unilad] }
+  validates :source, inclusion: { in: %w[theonion upi skynews unilad mirror] }
 
   scope :onion, -> { where(source: "theonion") }
   scope :real, -> { where.not(source: "theonion") }

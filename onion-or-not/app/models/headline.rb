@@ -7,6 +7,7 @@ class Headline < ApplicationRecord
   validates :rss_guid, uniqueness: true
   validates :source, inclusion: { in: %w[theonion upi skynews unilad mirror] }
 
+  scope :active, -> { where(active: true) }
   scope :onion, -> { where(source: "theonion") }
   scope :real, -> { where.not(source: "theonion") }
 
@@ -34,10 +35,10 @@ class Headline < ApplicationRecord
   end
 
   def self.weighted_selection(count:, exclude_ids:)
-    pool = where.not(id: exclude_ids).to_a
+    pool = active.where.not(id: exclude_ids).to_a
 
     if pool.size < count
-      backfill_ids = where(id: exclude_ids)
+      backfill_ids = active.where(id: exclude_ids)
         .order(:updated_at)
         .limit(count - pool.size)
         .pluck(:id)

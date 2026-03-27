@@ -36,6 +36,13 @@ class HeadlineTest < ActiveSupport::TestCase
     assert_equal "FDA Approves TSA-Friendly ChatGPT Device", headline.display_title
   end
 
+  test "weighted_selection excludes inactive headlines" do
+    headlines(:onion_headline).update!(active: false)
+    selected = Headline.weighted_selection(count: 7, exclude_ids: [])
+    selected_ids = selected.map(&:id)
+    assert_not_includes selected_ids, headlines(:onion_headline).id
+  end
+
   test "weighted_selection returns requested number of headlines" do
     selected = Headline.weighted_selection(count: 7, exclude_ids: [])
     assert_equal 7, selected.size

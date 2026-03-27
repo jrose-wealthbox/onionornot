@@ -1,0 +1,83 @@
+<h1 class="text-2xl font-bold mb-4">Headlines (<%= @total %>)</h1>
+
+<div class="bg-white rounded-lg shadow p-4 mb-4 flex items-center gap-4 text-sm">
+  <span class="text-gray-500">Filter:</span>
+
+  <%= link_to "All", admin_headlines_path(source: params[:source]),
+    class: "px-3 py-1 rounded #{params[:active].blank? ? 'bg-indigo-100 text-indigo-700' : 'text-gray-600 hover:bg-gray-100'}" %>
+  <%= link_to "Active", admin_headlines_path(active: "true", source: params[:source]),
+    class: "px-3 py-1 rounded #{params[:active] == 'true' ? 'bg-green-100 text-green-700' : 'text-gray-600 hover:bg-gray-100'}" %>
+  <%= link_to "Inactive", admin_headlines_path(active: "false", source: params[:source]),
+    class: "px-3 py-1 rounded #{params[:active] == 'false' ? 'bg-red-100 text-red-700' : 'text-gray-600 hover:bg-gray-100'}" %>
+
+  <span class="text-gray-300">|</span>
+
+  <%= link_to "All sources", admin_headlines_path(active: params[:active]),
+    class: "px-3 py-1 rounded #{params[:source].blank? ? 'bg-indigo-100 text-indigo-700' : 'text-gray-600 hover:bg-gray-100'}" %>
+  <% @sources.each do |source| %>
+    <%= link_to source, admin_headlines_path(active: params[:active], source: source),
+      class: "px-3 py-1 rounded #{params[:source] == source ? 'bg-indigo-100 text-indigo-700' : 'text-gray-600 hover:bg-gray-100'}" %>
+  <% end %>
+</div>
+
+<table class="w-full bg-white rounded-lg shadow text-sm">
+  <thead>
+    <tr class="border-b bg-gray-50 text-left">
+      <th class="px-4 py-3 w-12">Active</th>
+      <th class="px-4 py-3">Title</th>
+      <th class="px-4 py-3">Source</th>
+      <th class="px-4 py-3">Shown</th>
+      <th class="px-4 py-3">Fooled</th>
+      <th class="px-4 py-3">Fool Rate</th>
+      <th class="px-4 py-3">Added</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @headlines.each do |headline| %>
+      <tr class="border-b hover:bg-gray-50 <%= headline.active? ? '' : 'opacity-50' %>" id="headline-<%= headline.id %>">
+        <td class="px-4 py-3 text-center">
+          <input type="checkbox"
+            class="rounded"
+            <%= "checked" if headline.active? %>
+            onchange="toggleActive(<%= headline.id %>, this)"
+          >
+        </td>
+        <td class="px-4 py-3 max-w-md">
+          <%= link_to headline.display_title, headline.source_url, target: "_blank", class: "text-indigo-600 hover:underline" %>
+        </td>
+        <td class="px-4 py-3 text-gray-500"><%= headline.source %></td>
+        <td class="px-4 py-3"><%= headline.times_shown %></td>
+        <td class="px-4 py-3"><%= headline.times_fooled %></td>
+        <td class="px-4 py-3">
+          <% if headline.times_shown > 0 %>
+            <%= number_to_percentage(headline.fool_rate * 100, precision: 0) %>
+          <% else %>
+            <span class="text-gray-400">—</span>
+          <% end %>
+        </td>
+        <td class="px-4 py-3 text-gray-500"><%= headline.created_at.strftime("%b %d, %Y") %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= render "admin/pagination", total: @total, page: [params[:page].to_i, 1].max, per_page: 25, path: admin_headlines_path %>
+
+<script>
+  function toggleActive(id, checkbox) {
+    fetch(`/admin/headlines/${id}/toggle_active`, {
+      method: 'PATCH',
+      headers: {
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content,
+        'Content-Type': 'application/json'
+      }
+    })
+    .then(r => r.json())
+    .then(data => {
+      const row = document.getElementById(`headline-${id}`);
+      row.classList.toggle('opacity-50', !data.active);
+      checkbox.checked = data.active;
+    })
+    .catch(() => { checkbox.checked = !checkbox.checked; });
+  }
+</script>

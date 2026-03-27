@@ -1,0 +1,18 @@
+<% total_pages = (total.to_f / per_page).ceil %>
+<% if total_pages > 1 %>
+  <div class="flex items-center justify-between mt-4 text-sm text-gray-500">
+    <div>
+      Page <%= page %> of <%= total_pages %> (<%= total %> total)
+    </div>
+    <div class="flex gap-2">
+      <% if page > 1 %>
+        <%= link_to "Previous", request.params.merge(page: page - 1),
+          class: "px-3 py-1 bg-white border rounded hover:bg-gray-50" %>
+      <% end %>
+      <% if page < total_pages %>
+        <%= link_to "Next", request.params.merge(page: page + 1),
+          class: "px-3 py-1 bg-white border rounded hover:bg-gray-50" %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,54 @@
+<%= link_to "Back to games", admin_games_path, class: "text-sm text-indigo-600 hover:underline" %>
+
+<h1 class="text-2xl font-bold mt-2 mb-4">Game #<%= @game.id %></h1>
+
+<div class="bg-white rounded-lg shadow p-4 mb-6 text-sm">
+  <div class="grid grid-cols-2 gap-4 max-w-md">
+    <div class="text-gray-500">Player token</div>
+    <div class="font-mono text-xs"><%= @game.cookie_token %></div>
+
+    <div class="text-gray-500">Score</div>
+    <div class="font-bold"><%= @game.score %> / <%= Game::ROUNDS %></div>
+
+    <div class="text-gray-500">Started</div>
+    <div><%= @game.started_at.strftime("%b %d, %Y %H:%M:%S") %></div>
+
+    <div class="text-gray-500">Completed</div>
+    <div><%= @game.completed_at&.strftime("%b %d, %Y %H:%M:%S") || "—" %></div>
+  </div>
+</div>
+
+<h2 class="text-lg font-bold mb-3">Guesses</h2>
+
+<table class="w-full bg-white rounded-lg shadow text-sm">
+  <thead>
+    <tr class="border-b bg-gray-50 text-left">
+      <th class="px-4 py-3">#</th>
+      <th class="px-4 py-3">Headline</th>
+      <th class="px-4 py-3">Source</th>
+      <th class="px-4 py-3">Guessed</th>
+      <th class="px-4 py-3">Actual</th>
+      <th class="px-4 py-3">Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @guesses.each do |guess| %>
+      <tr class="border-b <%= guess.correct? ? '' : 'bg-red-50' %>">
+        <td class="px-4 py-3"><%= guess.position %></td>
+        <td class="px-4 py-3 max-w-md">
+          <%= link_to guess.headline.display_title, guess.headline.source_url, target: "_blank", class: "text-indigo-600 hover:underline" %>
+        </td>
+        <td class="px-4 py-3 text-gray-500"><%= guess.headline.source %></td>
+        <td class="px-4 py-3"><%= guess.is_onion? ? "Onion" : "Real" %></td>
+        <td class="px-4 py-3"><%= guess.headline.onion? ? "Onion" : "Real" %></td>
+        <td class="px-4 py-3">
+          <% if guess.correct? %>
+            <span class="text-green-600 font-medium">Correct</span>
+          <% else %>
+            <span class="text-red-600 font-medium">Wrong</span>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

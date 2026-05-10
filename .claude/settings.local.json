@@ -1,0 +1,86 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bin/rails:*)",
+      "Bash(bundle:*)",
+      "Bash(git:*)",
+      "Bash(curl:*)",
+      "Bash(cd:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(wc:*)",
+      "Bash(sort:*)",
+      "Bash(uniq:*)",
+      "Bash(find:*)",
+      "Bash(which:*)",
+      "Bash(echo:*)",
+      "Bash(ruby:*)",
+      "Bash(node:*)",
+      "Bash(npm:*)",
+      "Bash(yarn:*)",
+      "Bash(mkdir:*)",
+      "Bash(touch:*)",
+      "Bash(cp:*)",
+      "Bash(mv:*)",
+      "Bash(chmod:*)",
+      "Bash(grep:*)",
+      "Bash(rg:*)",
+      "Bash(diff:*)",
+      "Bash(open:*)",
+      "Bash(gh:*)",
+      "Bash(ps:*)",
+      "Bash(kill:*)",
+      "Bash(env:*)",
+      "Bash(printenv:*)",
+      "Bash(pwd:*)",
+      "Bash(jq:*)",
+      "Skill(update-config)",
+      "WebFetch(domain:feeds.npr.org)",
+      "WebFetch(domain:www.npr.org)",
+      "WebFetch(domain:www.unilad.com)",
+      "WebFetch(domain:www.mirror.co.uk)",
+      "mcp__plugin_chrome-devtools-mcp_chrome-devtools__navigate_page",
+      "mcp__plugin_chrome-devtools-mcp_chrome-devtools__evaluate_script"
+    ]
+  },
+  "enabledPlugins": {
+    "wealthbox@wealthbox": false,
+    "wealthbox-code-review@wealthbox": false,
+    "wealthbox-development@wealthbox": false,
+    "wealthbox-documentation@wealthbox": false,
+    "wealthbox-qa@wealthbox": false,
+    "wealthbox-projects@wealthbox": false
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.file_path // .tool_response.filePath' | { read -r f; echo \"$f\" | grep -qE '/app/|/lib/' && echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PostToolUse\",\"additionalContext\":\"Reminder: You edited app/ or lib/ code. Consider running bin/rails test to check for regressions.\"}}' || true; }",
+            "statusMessage": "Checking if tests needed..."
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "if": "Bash(git commit:*)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "staged=$(git diff --cached --name-only --diff-filter=d 2>/dev/null | grep '\\.rb$' || true); if [ -n \"$staged\" ]; then result=$(echo \"$staged\" | xargs bundle exec rubocop --force-exclusion 2>&1); rc=$?; if [ $rc -ne 0 ]; then echo \"{\\\"hookSpecificOutput\\\":{\\\"hookEventName\\\":\\\"PreToolUse\\\",\\\"additionalContext\\\":\\\"Rubocop found offenses in staged Ruby files. Consider fixing before committing:\\n$result\\\"}}\"; fi; fi",
+            "timeout": 30,
+            "statusMessage": "Running rubocop on staged files..."
+          }
+        ]
+      }
+    ]
+  },
+  "rubyLsp.bundleGemfile": "Gemfile",
+  "rubyLsp.rubyExecutablePath": ""
+}

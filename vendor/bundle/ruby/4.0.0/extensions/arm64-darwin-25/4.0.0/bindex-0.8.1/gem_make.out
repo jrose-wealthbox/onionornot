@@ -1,0 +1,18 @@
+current directory: /Users/john/code/onionornot/vendor/bundle/ruby/4.0.0/gems/bindex-0.8.1/ext/skiptrace
+/Users/john/.local/share/mise/installs/ruby/4.0.1/bin/ruby extconf.rb
+creating Makefile
+
+current directory: /Users/john/code/onionornot/vendor/bundle/ruby/4.0.0/gems/bindex-0.8.1/ext/skiptrace
+make -j15 DESTDIR\= sitearchdir\=./.gem.20260327-84098-frfpcn sitelibdir\=./.gem.20260327-84098-frfpcn clean
+
+current directory: /Users/john/code/onionornot/vendor/bundle/ruby/4.0.0/gems/bindex-0.8.1/ext/skiptrace
+make -j15 DESTDIR\= sitearchdir\=./.gem.20260327-84098-frfpcn sitelibdir\=./.gem.20260327-84098-frfpcn
+compiling cruby.c
+linking shared-object skiptrace/internal/cruby.bundle
+
+current directory: /Users/john/code/onionornot/vendor/bundle/ruby/4.0.0/gems/bindex-0.8.1/ext/skiptrace
+make -j15 DESTDIR\= sitearchdir\=./.gem.20260327-84098-frfpcn sitelibdir\=./.gem.20260327-84098-frfpcn install
+/usr/bin/install -c -m 0755 cruby.bundle ./.gem.20260327-84098-frfpcn/skiptrace/internal
+
+current directory: /Users/john/code/onionornot/vendor/bundle/ruby/4.0.0/gems/bindex-0.8.1/ext/skiptrace
+make DESTDIR\= sitearchdir\=./.gem.20260327-84098-frfpcn sitelibdir\=./.gem.20260327-84098-frfpcn clean

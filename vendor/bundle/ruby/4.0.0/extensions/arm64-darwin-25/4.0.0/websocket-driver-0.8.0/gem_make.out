@@ -1,0 +1,18 @@
+current directory: /Users/john/code/onionornot/vendor/bundle/ruby/4.0.0/gems/websocket-driver-0.8.0/ext/websocket-driver
+/Users/john/.local/share/mise/installs/ruby/4.0.1/bin/ruby extconf.rb
+creating Makefile
+
+current directory: /Users/john/code/onionornot/vendor/bundle/ruby/4.0.0/gems/websocket-driver-0.8.0/ext/websocket-driver
+make -j15 DESTDIR\= sitearchdir\=./.gem.20260327-84098-w882p6 sitelibdir\=./.gem.20260327-84098-w882p6 clean
+
+current directory: /Users/john/code/onionornot/vendor/bundle/ruby/4.0.0/gems/websocket-driver-0.8.0/ext/websocket-driver
+make -j15 DESTDIR\= sitearchdir\=./.gem.20260327-84098-w882p6 sitelibdir\=./.gem.20260327-84098-w882p6
+compiling websocket_mask.c
+linking shared-object websocket_mask.bundle
+
+current directory: /Users/john/code/onionornot/vendor/bundle/ruby/4.0.0/gems/websocket-driver-0.8.0/ext/websocket-driver
+make -j15 DESTDIR\= sitearchdir\=./.gem.20260327-84098-w882p6 sitelibdir\=./.gem.20260327-84098-w882p6 install
+/usr/bin/install -c -m 0755 websocket_mask.bundle ./.gem.20260327-84098-w882p6
+
+current directory: /Users/john/code/onionornot/vendor/bundle/ruby/4.0.0/gems/websocket-driver-0.8.0/ext/websocket-driver
+make DESTDIR\= sitearchdir\=./.gem.20260327-84098-w882p6 sitelibdir\=./.gem.20260327-84098-w882p6 clean

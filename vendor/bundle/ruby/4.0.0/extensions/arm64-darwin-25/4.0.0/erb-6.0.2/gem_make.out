@@ -1,0 +1,19 @@
+current directory: /Users/john/code/onionornot/vendor/bundle/ruby/4.0.0/gems/erb-6.0.2/ext/erb/escape
+/Users/john/.local/share/mise/installs/ruby/4.0.1/bin/ruby extconf.rb
+checking for rb_ext_ractor_safe() in ruby.h... yes
+creating Makefile
+
+current directory: /Users/john/code/onionornot/vendor/bundle/ruby/4.0.0/gems/erb-6.0.2/ext/erb/escape
+make -j15 DESTDIR\= sitearchdir\=./.gem.20260327-84098-otmzl8 sitelibdir\=./.gem.20260327-84098-otmzl8 clean
+
+current directory: /Users/john/code/onionornot/vendor/bundle/ruby/4.0.0/gems/erb-6.0.2/ext/erb/escape
+make -j15 DESTDIR\= sitearchdir\=./.gem.20260327-84098-otmzl8 sitelibdir\=./.gem.20260327-84098-otmzl8
+compiling escape.c
+linking shared-object erb/escape.bundle
+
+current directory: /Users/john/code/onionornot/vendor/bundle/ruby/4.0.0/gems/erb-6.0.2/ext/erb/escape
+make -j15 DESTDIR\= sitearchdir\=./.gem.20260327-84098-otmzl8 sitelibdir\=./.gem.20260327-84098-otmzl8 install
+/usr/bin/install -c -m 0755 escape.bundle ./.gem.20260327-84098-otmzl8/erb
+
+current directory: /Users/john/code/onionornot/vendor/bundle/ruby/4.0.0/gems/erb-6.0.2/ext/erb/escape
+make DESTDIR\= sitearchdir\=./.gem.20260327-84098-otmzl8 sitelibdir\=./.gem.20260327-84098-otmzl8 clean

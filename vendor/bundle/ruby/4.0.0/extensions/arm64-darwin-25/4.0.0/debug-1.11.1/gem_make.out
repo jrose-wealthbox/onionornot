@@ -1,0 +1,19 @@
+current directory: /Users/john/code/onionornot/vendor/bundle/ruby/4.0.0/gems/debug-1.11.1/ext/debug
+/Users/john/.local/share/mise/installs/ruby/4.0.1/bin/ruby extconf.rb
+creating Makefile
+
+current directory: /Users/john/code/onionornot/vendor/bundle/ruby/4.0.0/gems/debug-1.11.1/ext/debug
+make -j15 DESTDIR\= sitearchdir\=./.gem.20260327-84098-5m7tgn sitelibdir\=./.gem.20260327-84098-5m7tgn clean
+
+current directory: /Users/john/code/onionornot/vendor/bundle/ruby/4.0.0/gems/debug-1.11.1/ext/debug
+make -j15 DESTDIR\= sitearchdir\=./.gem.20260327-84098-5m7tgn sitelibdir\=./.gem.20260327-84098-5m7tgn
+compiling debug.c
+compiling iseq_collector.c
+linking shared-object debug/debug.bundle
+
+current directory: /Users/john/code/onionornot/vendor/bundle/ruby/4.0.0/gems/debug-1.11.1/ext/debug
+make -j15 DESTDIR\= sitearchdir\=./.gem.20260327-84098-5m7tgn sitelibdir\=./.gem.20260327-84098-5m7tgn install
+/usr/bin/install -c -m 0755 debug.bundle ./.gem.20260327-84098-5m7tgn/debug
+
+current directory: /Users/john/code/onionornot/vendor/bundle/ruby/4.0.0/gems/debug-1.11.1/ext/debug
+make DESTDIR\= sitearchdir\=./.gem.20260327-84098-5m7tgn sitelibdir\=./.gem.20260327-84098-5m7tgn clean
